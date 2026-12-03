@@ -77,13 +77,19 @@ translations or multiple gem versions.
     build/run bootstrap
     ```
 
-2.  Run the following checks (recommended):
+2.  Install the gems of the root `Gemfile`, which the rake tasks need:
+
+    ```shell
+    ./build/run bundler -Dgemfile="../Gemfile"
+    ```
+
+3.  Run the following checks (recommended):
 
     ```shell
     build/run rake -Dtask=check:multiple_gem_versions
     ```
 
-3.  If multiple gem versions are reported, that should be addressed prior to moving on.
+4.  If multiple gem versions are reported, that should be addressed prior to moving on.
 
 ## Build and publish the API and Yard Docs
 
