@@ -48,11 +48,12 @@ We recommend using [OpenJDK](https://openjdk.org/projects/jdk/). The following t
 | --------------------- | --------------- |
 | ≤ v3.5.1              | 8 or 11         |
 | v4.0.0 up to v4.1.1   | 11 or 17        |
-| ≥ v4.2.0              | 17 or 21        |
+| v4.2.x                | 17 or 21        |
+| ≥ v5.0.0              | 21 or 25        |
 
 The Jruby version used in ArchivesSpace v4.2.0 is still compatible with java 11 we highly recommend using Java 17 or 21 as those are the Java versions ArchivesSpace v4.2.0 has been tested with. You can still use java 11 with v4.2.0 but the ArchivesSpace Program Team can provide support for environments using Java versions we have tested ArchivesSpace with (17 or 21).
 
-Note that in the next major release we expect to drop support for java 17 and only support java 21 and 25.
+Starting with v5.0.0, Java 17 is no longer supported. ArchivesSpace v5.0.0 has been tested with Java 21 and 25, and its start scripts exit with an error when the Java version is older than 21.
 
 ##### Solr
 
