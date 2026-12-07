@@ -66,7 +66,8 @@ ArchivesSpace v3.2.0 or above requires an external Solr instance when running us
 | ≤ v3.1.1              | no external solr required |
 | v3.2.0 up to v3.5.1   | 8 (8.11)                  |
 | v4.0.0 up to v4.1.1   | 9 (9.4.1)                 |
-| ≥ v4.2.0              | 9 (9.9.0)                 |
+| v4.2.x                | 9 (9.9.0)                 |
+| ≥ v5.0.0              | 9 (9.11.0)                |
 
 Each ArchivesSpace version is tested for compatibility with the corresponding Solr version listed in the table above. Using the corresponding version of Solr is recommended as that version is being used during development and running the ArchivesSpace automated tests.
 
@@ -80,17 +81,20 @@ See [Running with external Solr](/provisioning/solr) for more information on ins
 
 #### Database
 
-While ArchivesSpace does include an embedded database, MySQL is required for production use.
+ArchivesSpace requires MySQL. The table below summarizes the MySQL versions each ArchivesSpace version is tested with:
+
+| ArchivesSpace version | MySQL version |
+| --------------------- | ------------- |
+| ≤ v4.2.x              | 5.x or 8.x    |
+| ≥ v5.0.0              | 8.4           |
+
+MySQL 5.x is not tested with ArchivesSpace v5.0.0 or later and is not recommended (MySQL 5.7 reached end of life in October 2023).
 
 (While not officially supported by ArchivesSpace, some community members use MariaDB so there is some community support for version 10.4.10 only.)
 
-All ArchivesSpace versions can run on MySQL version 5.x or 8.x.
+##### Note on the embedded database
 
-##### Note on running with the embedded database
-
-**The embedded database is for testing purposes only. We recommend using MySQL for any data intended for production, including data in a test instance that you intend to move over to a production instance.**
-
-The embedded database has been available when using the `.zip` distribution of ArchivesSpace as an easy way to get up and running a demo ArchivesSpace system without having to setup MySQL. It will be deprecated in the upcoming major release of ArchivesSpace.
+Up to v4.2.x, the `.zip` distribution included an embedded database as an easy way to get a demo ArchivesSpace system running without setting up MySQL. It was for testing purposes only. Starting with v5.0.0 the embedded database is no longer available, and ArchivesSpace does not start until it is configured to use MySQL.
 
 See the [Running with Docker](/administration/docker/) page for instructions on how to install ArchivesSpace using Docker which is the recommended way to setup an ArchivesSpace system with minimal effort.
 
