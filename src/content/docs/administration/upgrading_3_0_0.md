@@ -35,7 +35,14 @@ WHERE accession_id IS NULL AND deaccession_id IS NULL AND archival_object_id IS 
 
 A count of 0 means your database is not affected. A count above 0 almost certainly means agent dates were lost.
 
-The plugin's **Count unlinked dates** job gives the same count, and lists the dates as a CSV file, without SQL access.
+The plugin's **Count unlinked dates** job gives the same count without SQL access, and lists the dates as a CSV file with their type, label, certainty and values. A label of `existence` or `usage` marks a lost agent date.
+
+## Without a backup from before the upgrade
+
+The dates can only be reattached to their agents with a database backup taken before the upgrade to 3.0. Without one:
+
+- Keep the CSV file of the count job. It documents what was lost and is the starting point for re-entering dates by hand.
+- Leave the unlinked dates in the database, don't delete them. They do no harm there, and if a backup turns up later, the plugin can still restore them.
 
 ## How to restore the dates
 
