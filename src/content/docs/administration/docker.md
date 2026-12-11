@@ -296,11 +296,11 @@ Certificates are checked every 12 hours and renewed automatically before they ex
 docker compose exec certbot certbot certificates
 ```
 
-The certificate is kept in a Docker volume. `docker compose down --volumes` deletes it, and a new one is then requested. Let's Encrypt allows only a small number of new certificates for the same name each week, so do not delete the volumes often.
+The certificate is kept in a Docker volume. `docker compose down --volumes` deletes all volumes (including your database and Solr index). The database backups in the `backups` directory are not deleted. If the certificate volume is deleted, a new certificate is requested. Let's Encrypt allows only a small number of new certificates for the same name each week. Do not use `--volumes` unless you want to delete all ArchivesSpace data.
 
 ### Change the domain
 
-Change `DOMAIN` in `.env` and run `docker compose up --detach`. A certificate for the new domain is requested automatically.
+Change `DOMAIN` in `.env` and run `docker compose up --detach`. All containers restart one time, and a certificate for the new domain is requested automatically.
 
 ### Turn off HTTPS
 
@@ -316,7 +316,9 @@ The certificate is kept, so you can turn HTTPS on again later.
 
 If you are already using the Docker configuration package and upgrading to a newer ArchivesSpace version, [download and extract](#downloading-the-configuration-package) the latest version of the Docker configuration package.
 
-**Note:** the new configuration package has a new `.env` file. Before you start, copy your changes from your old `.env` file to the new one. If you turned on [HTTPS](#https-on-a-public-server), this includes the `COMPOSE_FILE` and `DOMAIN` lines (and `EMAIL`, if you set it). Your certificate is kept and used again, if you extract the new package into the same folder.
+**Note:** the new configuration package has a new `.env` file. Before you start, copy your changes from your old `.env` file to the new one. If you turned on [HTTPS](#https-on-a-public-server), this includes the `COMPOSE_FILE` and `DOMAIN` lines (and `EMAIL`, if you set it), and any changes you made to `proxy-config-https/default.conf`.
+
+Docker names the volumes after the directory of the configuration package (for example `archivesspace_db-data`). If the new package is in a directory with the same name (`archivesspace`), your database, Solr index and certificate are kept and used again. If the directory has a different name, Docker creates new, empty volumes.
 
 ### With solr configuration / schema changes
 
