@@ -7,7 +7,7 @@ Upgrading from a version before 3.0 to 3.0 or later can lose agent dates. This p
 
 ## The problem
 
-ArchivesSpace 3.0 introduced structured dates for agents. During the upgrade, a database migration (number 143) converts each agent date into a structured date. In databases with more than 1,000 rows in the `date` table, the migration skipped part of the agent dates ([GitHub issue #4458](https://github.com/archivesspace/archivesspace/issues/4458)). This affects dates of existence, use dates of names, and dates of relationships between agents.
+ArchivesSpace 3.0 introduced structured dates for agents. During the upgrade, a database migration (number 143) converts each agent date into a structured date. In databases with more than 1,000 rows in the `date` table (dates of all kinds of records, not only agents), the migration skipped part of the agent dates ([GitHub issue #4458](https://github.com/archivesspace/archivesspace/issues/4458)). This affects dates of existence, use dates of names, and dates of relationships between agents.
 
 The skipped dates are still in the database, but they lost the link to their agent, so they no longer show up anywhere in ArchivesSpace.
 
@@ -21,6 +21,7 @@ You are not affected if any of these applies:
 
 - Your installation started on 3.0 or later.
 - Your `date` table had 1,000 rows or fewer when you upgraded to 3.0.
+- Your database had no agent dates (dates of existence, use dates of names, or dates of relationships between agents) before the upgrade to 3.0.
 - You upgraded from a version before 3.0 directly to v5.0.0 or later.
 
 ## How to check
