@@ -11,6 +11,7 @@ You can upgrade most versions of ArchivesSpace to a later version using these ge
 - **[Special considerations when upgrading to v1.1.1](/administration/upgrading_1_1_1)**
 - **[Special considerations when upgrading from v1.4.2 to 1.5.x (these considerations also apply when upgrading from 1.4.2 to any version through 2.0.1)](/administration/upgrading_1_5_0)**
 - **[Special considerations when upgrading to 2.1.0](/administration/upgrading_2_1_0)**
+- **[Agent dates lost when upgrading from a version before 3.0 to 3.0.0 through 5.0.0-RC1](/administration/upgrading_3_0_0)**
 - **[Changing to external Solr when upgrading to 3.2.0 or later versions](https://docs.archivesspace.org/provisioning/solr/).**
 
 ## Create a backup of your ArchivesSpace instance
