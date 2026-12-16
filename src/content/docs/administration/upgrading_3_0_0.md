@@ -30,7 +30,7 @@ Upgrade directly to v5.0.0 or later. It includes the fix for the migration, so n
 
 If you have to upgrade to a release before v5.0.0, plan for a cleanup afterwards that takes time, care and attention:
 
-1. Take a database backup right before the upgrade, and keep it. Only this backup still knows which agent each lost date belonged to.
+1. Take a database backup right before the upgrade, and keep it.
 2. After the upgrade, check and restore the dates with the backup and the restore_agent_dates plugin, as described below.
 
 Neither the plugin nor the SQL check can be used before the upgrade. The plugin needs v3.0.0 or later, and on a v2.8.1 database the SQL check counts every agent date as unlinked, because agent dates are still linked through columns it doesn't check.
