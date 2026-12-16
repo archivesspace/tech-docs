@@ -24,6 +24,17 @@ You are not affected if any of these applies:
 - Your `date` table had 1,000 rows or fewer when you upgraded from v2.8.1 or earlier to a release from v3.0.0-RC2 to v5.0.0-RC1.
 - Your database had no agent dates (dates of existence, use dates of names, or dates of relationships between agents) before that upgrade.
 
+## Still on v2.8.1 or earlier
+
+Upgrade directly to v5.0.0 or later. It includes the fix for the migration, so no agent dates are lost and there is nothing to restore.
+
+If you have to upgrade to a release before v5.0.0, plan for a cleanup afterwards that takes time, care and attention:
+
+1. Take a database backup right before the upgrade, and keep it. Only this backup still knows which agent each lost date belonged to.
+2. After the upgrade, check and restore the dates with the backup and the restore_agent_dates plugin, as described below.
+
+Neither the plugin nor the SQL check can be used before the upgrade. The plugin needs v3.0.0 or later, and on a v2.8.1 database the SQL check counts every agent date as unlinked, because agent dates are still linked through columns it doesn't check.
+
 ## How to check
 
 Count the date rows that belong to no record:
