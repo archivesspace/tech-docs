@@ -11,7 +11,7 @@ ArchivesSpace 3.0 introduced structured dates for agents. During the upgrade, a 
 
 The skipped dates are still in the database, but they lost the link to their agent, so they no longer show up anywhere in ArchivesSpace.
 
-Migration 143 first appeared in v3.0.0-RC1, which converted all agent dates and lost none. From v3.0.0-RC2 on, the migration reads the `date` table in batches of 1,000 rows, and that is what skips dates. Every release from v3.0.0-RC2 up to and including v5.0.0-RC1 has the problem. v3.0.0 was withdrawn and replaced by v3.0.1 because of an unrelated problem with agent contact notes. Both have the same migration 143, so most affected installations were upgraded to v3.0.1 or later, but an upgrade to v3.0.0 lost dates too. The migration is fixed in ArchivesSpace v5.0.0.
+Migration 143 first appeared in v3.0.0-RC1, which converted all agent dates and lost none. From v3.0.0-RC2 on, the migration reads the `date` table in batches of 1,000 rows ([the change](https://github.com/archivesspace/archivesspace/commit/0e89dbf77d1966c172680340cbe32314f89c57e8)), and that is what skips dates. Every release from v3.0.0-RC2 up to and including v5.0.0-RC1 has the problem. v3.0.0 was withdrawn and replaced by v3.0.1 because of an unrelated problem with agent contact notes. Both have the same migration 143, so most affected installations were upgraded to v3.0.1 or later, but an upgrade to v3.0.0 lost dates too. The migration is fixed in ArchivesSpace v5.0.0.
 
 ## Who is affected
 
