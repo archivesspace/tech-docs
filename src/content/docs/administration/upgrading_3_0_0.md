@@ -15,14 +15,14 @@ Migration 143 first appeared in v3.0.0-RC1, which converted all agent dates and 
 
 ## Who is affected
 
-You may be affected if your installation was upgraded from a version before 3.0 to any release from v3.0.0-RC2 up to and including v5.0.0-RC1, including the withdrawn v3.0.0.
+You may be affected if your installation was upgraded from v2.8.1 or earlier to any release from v3.0.0-RC2 up to and including v5.0.0-RC1, including the withdrawn v3.0.0.
 
 You are not affected if any of these applies:
 
-- Your installation started on 3.0 or later.
-- Your `date` table had 1,000 rows or fewer when you upgraded to 3.0.
-- Your database had no agent dates (dates of existence, use dates of names, or dates of relationships between agents) before the upgrade to 3.0.
-- You upgraded from a version before 3.0 directly to v5.0.0 or later.
+- Your installation started on v3.0.0-RC1 or later.
+- You upgraded from v2.8.1 or earlier to v3.0.0-RC1, which lost no dates, or directly to v5.0.0 or later, which include the fix.
+- Your `date` table had 1,000 rows or fewer when you upgraded from v2.8.1 or earlier to a release from v3.0.0-RC2 to v5.0.0-RC1.
+- Your database had no agent dates (dates of existence, use dates of names, or dates of relationships between agents) before that upgrade.
 
 ## How to check
 
