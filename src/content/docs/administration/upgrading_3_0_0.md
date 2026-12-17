@@ -11,18 +11,29 @@ ArchivesSpace 3.0 introduced structured dates for agents. During the upgrade, a 
 
 The skipped dates are still in the database, but they lost the link to their agent, so they no longer show up anywhere in ArchivesSpace.
 
-The migration is fixed in ArchivesSpace v5.0.0. v5.0.0-RC1 and all earlier releases from 3.0.0 on still have the problem.
+Every release from v3.0.0 up to and including v4.2.1 has the problem ([the change that introduced it](https://github.com/archivesspace/archivesspace/commit/0e89dbf77d1966c172680340cbe32314f89c57e8)). ArchivesSpace v5.0.0 and later include the fix.
 
 ## Who is affected
 
-You may be affected if your installation was upgraded from a version before 3.0 to any release from 3.0.0 up to and including v5.0.0-RC1.
+You may be affected if your installation was upgraded from v2.8.1 or earlier to any release from v3.0.0 up to and including v4.2.1.
 
 You are not affected if any of these applies:
 
-- Your installation started on 3.0 or later.
-- Your `date` table had 1,000 rows or fewer when you upgraded to 3.0.
-- Your database had no agent dates (dates of existence, use dates of names, or dates of relationships between agents) before the upgrade to 3.0.
-- You upgraded from a version before 3.0 directly to v5.0.0 or later.
+- Your installation started on v3.0.0 or later.
+- Your `date` table had 1,000 rows or fewer when you upgraded from v2.8.1 or earlier to a release from v3.0.0 to v4.2.1.
+- Your database had no agent dates (dates of existence, use dates of names, or dates of relationships between agents) before that upgrade.
+- You upgraded from v2.8.1 or earlier directly to v5.0.0 or later, which include the fix.
+
+## Still on v2.8.1 or earlier
+
+Upgrade directly to v5.0.0 or later. It includes the fix for the migration, so no agent dates are lost and there is nothing to restore.
+
+If you have to upgrade to a release before v5.0.0, plan for a cleanup afterwards that takes time, care and attention:
+
+1. Take a database backup right before the upgrade, and keep it.
+2. After the upgrade, check and restore the dates with the backup and the restore_agent_dates plugin, as described below.
+
+Neither the plugin nor the SQL check can be used before the upgrade. The plugin needs v3.0.0 or later, and on a v2.8.1 database the SQL check counts every agent date as unlinked, because agent dates are still linked through columns it doesn't check.
 
 ## How to check
 
