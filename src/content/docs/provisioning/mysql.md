@@ -3,14 +3,12 @@ title: Using MySQL
 description: Instructions for how to set up MySQL with ArchivesSpace.
 ---
 
-Out of the box, the ArchivesSpace distribution runs against an
-embedded database, but this is only suitable for demonstration
-purposes. When you are ready to starting using ArchivesSpace with
-real users and data, you should switch to using MySQL. MySQL offers
-significantly better performance when multiple people are using the
-system, and will ensure that your data is kept safe.
+ArchivesSpace requires MySQL. Up to v4.2.x, the distribution could also
+run against an embedded database for demonstration purposes; starting with
+v5.0.0 the embedded database is no longer available.
 
-ArchivesSpace is currently able to run on MySQL version 5.x & 8.x.
+See the [database requirements](/administration/getting_started/#database)
+for the MySQL versions each ArchivesSpace version is tested with.
 
 ## Download MySQL Connector
 
@@ -22,7 +20,7 @@ find it on its classpath:
 
 ```shell
 $ cd lib
-$ curl -Oq https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/9.1.0/mysql-connector-j-9.1.0.jar
+$ curl -Oq https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/9.7.0/mysql-connector-j-9.7.0.jar
 ```
 
 Note that the version of the MySQL connector may be different by the

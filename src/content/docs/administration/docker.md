@@ -59,7 +59,7 @@ Unzipping the downloaded file will create an `archivesspace` directory with the 
 - The `stylesheets` directory contain the files that are used to create PDFs and other files.
 - `docker-compose.yml` contains all the information required by Docker to build and run ArchivesSpace.
 - `.env` contains configuration of the docker containers including:
-  - Credentials used by archivespace to access its MySQL database. It is recommended to change the default root and user passwords to something safer.
+  - Credentials used by ArchivesSpace to access its MySQL database. It is recommended to change the default root and user passwords to something safer.
   - The database connection URI which should also be [updated accordingly](/customization/configuration/#database-config) after the database user password is updated in the step above.
 
 ## Migrating from the zip distribution to docker
@@ -103,7 +103,7 @@ If migrating from the zip distribution to Docker, you most probably have local M
 
 ### Start
 
-Open a terminal, change to the `archivespace` directory that contains the `docker-compose.yml` file and run:
+Open a terminal, change to the `archivesspace` directory that contains the `docker-compose.yml` file and run:
 
 ```shell
 docker compose up --detach
@@ -150,7 +150,7 @@ If you have also [Docker Desktop](https://www.docker.com/products/docker-desktop
 
 ### Stop
 
-The following commands need to run from `archivespace` directory that contains the `docker-compose.yml` file. You can stop running containers (without deleting) them with the command:
+The following commands need to run from the `archivesspace` directory that contains the `docker-compose.yml` file. You can stop running containers (without deleting them) with the command:
 
 ```shell
 docker compose stop
@@ -164,7 +164,7 @@ docker compose up --detach
 
 ### Start a shell within a container to run the provided scripts
 
-You can get a `bash` shell on the container running the archivespace application and run the any of the scripts in the scripts directory with:
+You can get a `bash` shell on the container running the ArchivesSpace application and run any of the scripts in the scripts directory with:
 
 ```shell
 $ docker exec -it archivesspace bash
@@ -183,7 +183,7 @@ All done.
 
 ### Copy files from and to your data directory
 
-The archivespace `data` directory is not exposed in the Docker Configuration package (as are `locales`, `config`, and `locales` making them easily accessible). This is due to issues we have had on Windows when exposing
+The ArchivesSpace `data` directory is not exposed in the Docker Configuration package (unlike `config`, `locales`, `plugins` and `stylesheets`, which are exposed to make them easily accessible). This is due to issues we have had on Windows when exposing
 the `data` directory instead of using a Docker volume for it.
 
 If you need to copy files from/to the `data` directory, or any other directory of the archivesspace installation, you can use [`docker cp`](https://docs.docker.com/reference/cli/docker/container/cp/) commands, such as:
@@ -207,7 +207,7 @@ If you are already using the Docker configuration package and upgrading to a new
 
 ### With solr configuration / schema changes
 
-If the ArchivesSpace version you are upgrading to includes solr configuration or schema changes (see the [release notes](https://github.com/archivesspace/archivesspace/releases)), then you need to recreate your solr core and re-index. Change to the `archivespace` directory where you extraced the fresh downloaded Docker configuration package and run:
+If the ArchivesSpace version you are upgrading to includes solr configuration or schema changes, or requires a full re-index (see the [release notes](https://github.com/archivesspace/archivesspace/releases)), then you need to recreate your solr core and re-index. Change to the `archivesspace` directory where you extracted the freshly downloaded Docker configuration package and run:
 
 ```shell
 docker compose down solr app
@@ -218,7 +218,7 @@ docker compose up -d --build --force-recreate
 
 ### Without solr configuration / schema changes
 
-If no solr configuration or schema changes are included, change to the extracted `architecture` directory and run:
+If no solr configuration or schema changes are included and no full re-index is required, change to the extracted `archivesspace` directory and run:
 
 ```shell
 docker compose pull

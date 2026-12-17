@@ -53,20 +53,7 @@ database twice daily:
 
 You should store backups in a safe location.
 
-If you are running with the demo database (NEVER run the demo database in production),
-you can create periodic database snapshots using the following configuration settings:
-
-```ruby
-# In this example, we create a snapshot at 4am each day and keep
-# 7 days' worth of backups
-#
-# Database snapshots are written to 'data/demo_db_backups' by
-# default.
-AppConfig[:demo_db_backup_schedule] = "0 4 \* \* \*"
-AppConfig[:demo\_db\_backup\_number\_to\_keep] = 7
-```
-
-Solr indexes can always be [recreated](administration/indexes/) from the contents of the
+Solr indexes can always be [recreated](/administration/indexes/) from the contents of the
 database. For large sites, where recreating the indexes would take too long, it is possible to [backup and restore solr indexes](https://solr.apache.org/guide/solr/latest/deployment-guide/backup-restore.html).
 In that case, you also need to backup and restore the files used by the indexers to mark which part of the data is already indexed:
 
@@ -79,22 +66,10 @@ docker cp archivesspace:/archivesspace/data/indexer_pui_state /tmp/indexer_pui_s
 
 ArchivesSpace provides simple scripts for windows and unix-like systems for backing up the database to a `.zip` file.
 
-### When using the embedded demo database
-
-Note: _NEVER use the demo database in production._. You can run:
-
-```shell
-scripts/backup.sh --output /path/to/backup-yyyymmdd.zip
-```
-
-and the script will generate a file containing a snapshot of the demo database.
-
-### When using MySQL
-
-If you are running against MySQL and have `mysqldump` installed, you
-can provide the `--mysqldump` option. This will read the
+If you have `mysqldump` installed, provide the `--mysqldump` option. This will read the
 database settings from your configuration file and add a dump of your
-MySQL database to the resulting `.zip` file.
+MySQL database to the resulting `.zip` file. Without it, the `.zip` file only contains
+your configuration directory.
 
 ```shell
 scripts/backup.sh --mysqldump --output ~/backups/backup-yyyymmdd.zip
@@ -103,15 +78,15 @@ scripts/backup.sh --mysqldump --output ~/backups/backup-yyyymmdd.zip
 ## Recovering from backup
 
 When recovering an ArchivesSpace installation from backup, you will
-need to restore your database (either the demo database or MySQL).
+need to restore your MySQL database.
 
-After restoring your database, it is recommended to [recreate your solr indexes](administration/indexes/)
+After restoring your database, it is recommended to [recreate your solr indexes](/administration/indexes/)
 
 ### Recovering your database
 
 #### When managing your own MySQL
 
-If you are using MySQL, recovering your database just requires loading
+Recovering your database just requires loading
 your `mysqldump` backup into an empty database. If you are using the
 `scripts/backup.sh` script (described above), this dump file is named
 `mysqldump.sql` in your backup `.zip` file.
@@ -130,19 +105,6 @@ the MySQL client:
 
 You will be prompted for the password of the user.
 
-#### When using the demo database
-
-If you are using the demo database, your backup `.zip` file will
-contain a directory called `demo_db_backups`. Each subdirectory of
-`demo_db_backups` contains a backup of the demo database. To
-restore from a backup, copy its `archivesspace_demo_db` directory back
-to your ArchivesSpace data directory. For example:
-
-```shell
-cp -a /unpacked/zip/demo_db_backups/demo_db_backup_1373323208_25926/archivesspace_demo_db \
-/path/to/archivesspace/data/
-```
-
 #### When running on Docker
 
 If you are using the Docker configuration package to run ArchivesSpace you can restore a database dump onto your `archivesspace` MySQL database with the following command on your host system shell:
@@ -153,7 +115,7 @@ docker exec mysql mysql -uas -pas123 archivesspace < /tmp/db.2025-02-26.164907.s
 
 ##### When using Docker Desktop
 
-On docker Desktop, you can import your sql file into the `/tmp/` directrory using the "Files" tab of your mysql container. Afterwards, on the "Exec" tab run the command:
+On docker Desktop, you can import your sql file into the `/tmp/` directory using the "Files" tab of your mysql container. Afterwards, on the "Exec" tab run the command:
 
 ```shell
 gunzip -c /tmp/db.2026-02-17.155254.sql.gz | mysql -u as -pas123 archivesspace
