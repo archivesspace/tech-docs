@@ -97,16 +97,15 @@ that documentation before attempting to configure SSL.
 server {
 	listen 80;
 	listen [::]:80;
-	server_name staff.myarchive.org;
-	return 301 https://staff.myarchive.org;
+	server_name public.myarchive.org;
+	return 301 https://public.myarchive.org;
 }
 
 
 server {
   listen 443 ssl;
-  server_name staff.myarchive.org;
+  server_name public.myarchive.org;
   charset utf-8;
-  }
 
   ssl_certificate     /path/to/your/fullchain.pem;
   ssl_certificate_key /path/to/your/key.pem
@@ -121,8 +120,8 @@ server {
 server {
 	listen 80;
 	listen [::]:80;
-	server_name public.myarchive.org;
-	return 301 https://public.myarchive.org;
+	server_name staff.myarchive.org;
+	return 301 https://staff.myarchive.org;
 }
 
 
@@ -130,7 +129,6 @@ server {
   listen 443 ssl;
   server_name staff.myarchive.org;
   charset utf-8;
-  }
 
   ssl_certificate     /path/to/your/fullchain.pem;
   ssl_certificate_key /path/to/your/key.pem
