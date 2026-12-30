@@ -1,0 +1,147 @@
+---
+title: はじめに
+description: ArchivesSpace を実行するための詳細なハードウェア要件とソフトウェア要件、および最新の配布用 .zip ファイルを使用して ArchivesSpace インスタンスをセットアップして実行する手順。
+---
+
+import LatestReleaseBlurb from '@components/LatestReleaseBlurb.astro'
+
+## 最新リリース
+
+<LatestReleaseBlurb />
+
+## インストール方法は2種類
+
+ArchivesSpace のインストール方法は2種類あります。
+
+- Docker を使用する
+- `.zip` ファイル配布版を使用する
+
+### Docker を使用する
+
+Docker を使用して ArchivesSpace をインストールする手順については、[Docker での実行](/administration/docker/)ページを参照してください。
+
+ArchivesSpace v4.0.0以降、Docker を使用することが、稼働を開始するための最も簡単で推奨される方法です。この方法では、ArchivesSpace のインストール、アップグレード、起動、および停止が容易になります。また、再起動のたびに自動的に起動するシステムサービスとして ArchivesSpace をセットアップすることも簡単になります。
+
+### `.zip` ファイル配布版を使用する
+
+より古く、手順の多い方法は、以下に説明する最新の配布用 `.zip` ファイルからインストールする方法です。
+
+#### システム要件
+
+##### オペレーティングシステム
+
+ArchivesSpace は Ubuntu Linux、Mac OS X、および Windows でテストされています。
+
+##### メモリ
+
+アプリケーションに割り当てる RAM は、最低 1024 MB 必要です。最適なパフォーマンスを得るためには、少なくとも 2 GB を使用することを推奨します。
+
+#### ソフトウェア要件
+
+zip 配布版を使用する場合は、Java ランタイム環境と Solr インスタンスが必要です。これらの依存関係を回避するには、[Docker の使用](/administration/docker/)を参照してください。
+
+##### Java ランタイム環境
+
+[OpenJDK](https://openjdk.org/projects/jdk/) の使用を推奨します。次の表は、各 ArchivesSpace バージョンでサポートされる Java バージョンを示しています。
+
+| ArchivesSpace のバージョン | OpenJDK のバージョン |
+| --------------------- | --------------- |
+| ≤ v3.5.1              | 8 または 11         |
+| v4.0.0 ～ v4.1.1   | 11 または 17        |
+| ≥ v4.2.0              | 17 または 21        |
+
+ArchivesSpace v4.2.0 で使用される JRuby のバージョンは Java 11 と互換性がありますが、ArchivesSpace v4.2.0 がテスト済みの Java バージョンである Java 17 または 21 を使用することを強く推奨します。v4.2.0 では Java 11 を引き続き使用できますが、ArchivesSpace プログラムチームがサポートできるのは、ArchivesSpace の動作をテストした Java バージョン（17 または 21）を使用する環境です。
+
+なお、次のメジャーリリースでは Java 17 のサポートを終了し、Java 21 と 25 のみをサポートする予定です。
+
+##### Solr
+
+ArchivesSpace v3.1.1まで、zip ファイル配布版には組み込みの Solr v4 インスタンスが含まれていましたが、この機能は非推奨となっており、現在はサポートされていません。外部の Solr インスタンスを管理する必要をなくすには、[ArchivesSpace Docker リポジトリ](https://hub.docker.com/orgs/archivesspace/repositories)で提供されている Docker イメージを使用し、[Docker の使用](/administration/docker/)も参照してください。
+
+ArchivesSpace v3.2.0以降では、zip 配布版を使用する場合に外部の Solr インスタンスが必要です。次の表は、各 ArchivesSpace バージョンでサポートされる Solr バージョンをまとめたものです。
+
+| ArchivesSpace のバージョン | 外部 Solr のバージョン     |
+| --------------------- | ------------------------- |
+| ≤ v3.1.1              | 外部 Solr は不要 |
+| v3.2.0 ～ v3.5.1   | 8 (8.11)                  |
+| v4.0.0 ～ v4.1.1   | 9 (9.4.1)                 |
+| ≥ v4.2.0              | 9 (9.9.0)                 |
+
+各 ArchivesSpace バージョンは、上の表に示す対応する Solr バージョンとの互換性についてテストされています。開発時および ArchivesSpace の自動テストの実行時に使用されるバージョンでもあるため、対応するバージョンの Solr を使用することを推奨します。
+
+ArchivesSpace を古いバージョンの Solr と併用する必要がある場合は、[リリースノート](https://github.com/archivesspace/archivesspace/releases)で潜在的なバージョン互換性の問題を確認してください。
+
+**注：ArchivesSpace プログラムチームがサポートできるのは、アプリケーションが提供する標準設定で「公式に」サポートされているバージョンを使用した Solr の導入のみです。それ以外の導入については、コミュニティ主導の「ベストエフォート」サポートとして扱われます。**
+
+Solr のインストールとアップグレードの詳細については、[外部 Solr の実行](/provisioning/solr)を参照してください。
+
+#### データベース
+
+ArchivesSpace には組み込みデータベースが含まれていますが、本番環境で使用するには MySQL が必要です。
+
+（ArchivesSpace では公式にはサポートされていませんが、一部のコミュニティメンバーが MariaDB を使用しており、コミュニティによるサポートはバージョン 10.4.10 のみです。）
+
+すべての ArchivesSpace バージョンで、MySQL バージョン 5.x または 8.x を実行できます。
+
+##### 組み込みデータベースの使用に関する注記
+
+**組み込みデータベースはテスト目的専用です。本番環境に移行する予定のテストインスタンス内のデータを含め、本番環境向けのデータにはすべて MySQL を使用することを推奨します。**
+
+組み込みデータベースは、MySQL をセットアップせずにデモ用の ArchivesSpace システムを簡単に稼働させる方法として、ArchivesSpace の `.zip` 配布版で利用できるようになりました。この機能は、ArchivesSpace の次のメジャーリリースで廃止予定です。
+
+最小限の労力で ArchivesSpace システムをセットアップするための推奨方法である Docker を使用した ArchivesSpace のインストール手順については、[Docker での実行](/administration/docker/)ページを参照してください。
+
+#### インストールと実行
+
+使用するバージョンの配布用 `.zip` を [GitHub 上の ArchivesSpace リリース](https://github.com/archivesspace/archivesspace/releases)からダウンロードします。
+
+サポートされている Java バージョンが `PATH` 上で有効になっていることを確認します。
+
+```sh
+java -version
+```
+
+出力を [Java ランタイム環境](#java-runtime-environment) と比較します。必要に応じて、サポートされている OpenJDK をインストールするか、環境がその OpenJDK を参照するように設定します（サポートされていない新しい Java をデフォルトとして使用しないでください）。
+
+`.zip` を展開すると、`archivesspace` という名前のディレクトリが作成されます。ArchivesSpace を起動する前に、プロビジョニングを完了します。
+
+- [MySQL](/provisioning/mysql)
+- JDBC ドライバー：[MySQL Connector のダウンロード](/provisioning/mysql/#download-mysql-connector)
+- バージョンで必要な場合は外部 [Solr](/provisioning/solr)（zip 配布版で ArchivesSpace v3.2.0以降の場合。詳細は [Solr](#solr) を参照）
+
+**MySQL および Solr（必要な場合）が稼働するまで、先に進まないでください。**
+
+そのディレクトリから ArchivesSpace を起動します。Linux および macOS では、次のように実行します。
+
+```shell
+cd /path/to/archivesspace
+./archivesspace.sh
+```
+
+Windows では、次のように実行します。
+
+```shell
+cd \path\to\archivesspace
+archivesspace.bat
+```
+
+これにより、ArchivesSpace がフォアグラウンドで実行されます（ターミナルを閉じると停止します）。デフォルトでは、ログは `logs/archivesspace.out` に書き込まれます。
+
+**注：** Windows では、`unable to resolve type 'size_t'` または `no such file to load -- bundler` のようなエラーは、`archivesspace` フォルダーへのパスに空白が含まれていることが原因である場合があります。空白を含まないパスを使用してください。
+
+##### 確認とサインイン
+
+最初の起動には約1分かかることがあります。その後、ブラウザーで各サービスを確認します。
+
+- http://localhost:8089/ — backend
+- http://localhost:8080/ — スタッフインターフェイス
+- http://localhost:8081/ — パブリックインターフェイス
+- http://localhost:8082/ — OAI-PMH サーバー
+- http://localhost:8090/ — Solr 管理コンソール
+
+スタッフインターフェイスで、デフォルトの管理者アカウントを使用してサインインします。
+
+- ユーザー名：`admin`
+- パスワード：`admin`
+
+**システム** → **リポジトリの管理**（右上）でリポジトリを作成します。**システム**から、ユーザーやその他の管理タスクを管理できます。本番環境で使用する前に、デフォルトの `admin` パスワードを変更してください。
