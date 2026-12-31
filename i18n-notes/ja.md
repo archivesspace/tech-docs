@@ -205,3 +205,68 @@
 - No new glossary terms were added. Existing Japanese glossary entries were reused for `Backend`, `Indexer`, and `Reindex`.
 - Uncertain wording: “browse list” was rendered as 「ブラウズ一覧」 to describe the ArchivesSpace search/browse result list in general Japanese technical wording. “the request hanging” was rendered as 「リクエストを保留したままにします」 to convey that the HTTP request remains open while waiting for updates.
 - No English source issues were changed or corrected.
+
+## 2026-12-30 — `src/content/docs/ja/customization/authentication.md`
+
+- No new glossary terms were added. Existing Japanese glossary entries were reused where applicable, including `Backend`, `JSONModel`, `Plugin`, and `Schema`.
+- Uncertain wording: “authentication handler” was rendered consistently as 「認証ハンドラー」, “authentication source” as 「認証ソース」, and “password-based user directories” as 「パスワードベースのユーザーディレクトリ」. These follow standard Japanese technical usage and preserve the source's distinction between the handler and the directory it authenticates against.
+- No English source issues were changed or corrected.
+
+## 2026-12-30 — `src/content/docs/ja/customization/bower.md`
+
+- No new glossary terms were added. Existing Japanese glossary terminology was reused where applicable.
+- Uncertain wording: “ASpace Frontend (Staff UI)” was rendered using the existing glossary concept for the staff interface while preserving the source's application name.
+- Uncertain wording: “check assets in” was translated to convey committing installed assets to version control. “static asset” was translated using common Japanese technical usage.
+- English source issues noted but not changed: `assests` is misspelled in the frontmatter description. The indented text under “Step 2: map Bower > Rails” remains in English because it is formatted as an indented code block.
+
+## 2026-12-30 — `src/content/docs/ja/customization/configuration.md`
+
+- Added glossary entries: `Container inventory` → コンテナ目録, `External ID` → 外部 ID, and `Digital Object File Version` → デジタルオブジェクトファイルバージョン. These terms recur in configuration descriptions and follow ArchivesSpace Japanese UI or standard Japanese technical terminology.
+- Existing Japanese glossary entries were reused for `Staff interface`, `Public User Interface (PUI)`, `Backend`, `Indexer`, `Repository`, `Request`, `Extent`, and related terms.
+- Uncertain wording: “frontend” and “public UI” were translated using the existing Japanese UI terminology while preserving their technical names. “badge,” “container inventory,” “cite,” “bookmark,” “request,” and “print” were kept distinct as PUI navigation or page-action concepts.
+- English source issues noted but not changed: the source says “These three settings” although the preceding sentence names four deprecated parameters; “SUI” is used in the indexer section without expansion; “it's state” is grammatically incorrect; “all the migrations” is ambiguous; and the source uses “ASPACE” inconsistently with “ASpace”/“ArchivesSpace.”
+
+## 2026-12-30 — `src/content/docs/ja/customization/index.md`
+
+- No new glossary terms were added. Existing Japanese glossary entries were reused where applicable.
+- Uncertain wording: “Customization and configuration” was translated with a combined Japanese term distinguishing customization from configuration. “username/password-based authentication backends” was translated with Japanese wording that makes the authentication method explicit. “frontend assets” was retained as a standard Japanese technical term.
+- No English source issues were changed or corrected.
+
+## 2026-12-31 — `src/content/docs/ja/customization/ldap.md`
+
+- No new glossary terms were added. Existing Japanese terminology was reused where applicable, and LDAP-specific technical terms were retained in their standard Japanese technical-documentation forms.
+- Uncertain wording: “binding” was rendered consistently as 「バインド」, “binding anonymously” as 「匿名バインド」, and “bind using the password specified” as 「指定されたパスワードを使用してバインド」. These terms follow common Japanese LDAP technical usage but should be reviewed by a volunteer familiar with LDAP terminology.
+- No English source issues were changed or corrected.
+
+## 2026-12-31 — `src/content/docs/ja/customization/locales.md`
+
+- Added Japanese glossary entries: `Locale` → ロケール, `Tooltip` → ツールチップ, and `Placeholder` → プレースホルダー. These terms recur in the source and use standard Japanese software-localization terminology.
+- Reused the existing Japanese glossary term `Enumeration` as 列挙 for the source's dynamic enumeration code concept.
+- Uncertain wording: “Staff Frontend Application” and “Public Application” were retained as the source's application names, while “Staff Frontend” and “public frontend” in surrounding prose were rendered as generic Japanese descriptions rather than as a newly introduced proper-name translation.
+- The source's English code blocks, inline code, YAML keys, configuration identifiers, file paths, and URLs were preserved unchanged. The source's “Archives Space” spacing in the first paragraph was preserved as a proper-name reference, even though the product is normally styled “ArchivesSpace.”
+- No English source issues were changed or corrected.
+
+## 2026-12-31 — `src/content/docs/ja/customization/plugins.md`
+
+- No new glossary terms were added. Existing Japanese glossary entries were reused where applicable, including `Plugin`, `Staff interface`, `Public User Interface (PUI)`, `Repository`, `Backend`, `Locale`, `Subrecord`, `Schema`, `Job runner`, and `Indexer`.
+- Uncertain wording: “frontend” and “public” were retained as component/application names where the source uses them as directory or application labels, while prose uses the Japanese descriptions “フロントエンド” and “パブリックインターフェイス” as appropriate. “favicon” was retained as the standard Japanese technical term. “broadly-applied style or javascript change” was rendered as a general Japanese description of applying style or JavaScript changes across the interface.
+- English source issues noted but not changed: the source uses “rather then extend it” (rather than); “practiceable” is unusual but is retained in meaning; “astericks” is misspelled; `plugins/my_fine_plugin/public/assets/my.js` is shown with a trailing double quotation mark in the prose; and comments in the configuration examples remain in English because they are code.
+
+## 2026-12-31 — `src/content/docs/ja/customization/reports.md`
+
+- Added glossary entries: `Report` → レポート and `Subreport` → サブレポート. `レポート` is the term used in the official ArchivesSpace Japanese UI locale; `サブレポート` follows the corresponding standard Japanese technical-compounding convention.
+- Reused the existing Japanese glossary entry `Extent` → 数量 in the report text.
+- Uncertain wording: “initializer” was translated as 「初期化メソッド」 because the source refers to a report constructor, but the exact Ruby method convention may need review by a developer familiar with the reporting framework.
+- The source's “ReportUtils” and “fix_row” terminology was preserved as code identifiers. No English source issues were changed or corrected.
+
+## 2026-12-31 — `src/content/docs/ja/customization/theming.md`
+
+- No new glossary terms were added. Existing Japanese glossary entries were reused where applicable, and the source's other technical terms are standard software-development terminology rather than recurring ArchivesSpace archival-science terms.
+- Uncertain wording: “small changes” was rendered as 「小規模な変更」, “heavy re-theming” as 「大規模なテーマ変更」, and “trick out your site” as 「サイトを大幅にカスタマイズ」 to preserve the source's scale-based distinction. “asset pipeline” and “asset” were retained in standard Japanese technical usage. “PUI” was retained as the product acronym.
+- English source issues noted but not changed: the note about tag helpers refers to `img_tag`, while the following code example uses `image_tag`; the final parenthesis in the backend/startup note is unmatched; the command references are inconsistently spaced and quoted; and the source has inconsistent spacing around links.
+
+## 2026-12-31 — `src/content/docs/ja/customization/xsl.md`
+
+- No new glossary terms were added. The source uses XSL, EAC-CPF, EAD, HTML, PDF, and Saxon, which are preserved as product, standard, or technology names rather than recurring archival-science terms requiring glossary entries.
+- Uncertain wording: “human-friendly formats” was rendered with phrasing that emphasizes readability for people rather than literal friendliness. “XSL:FO output” was preserved as the exact technology name and the sentence was clarified to say that it is produced from EAD for PDF conversion.
+- No English source issues were changed or corrected.

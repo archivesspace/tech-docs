@@ -158,7 +158,9 @@ A shared, living reference for translating recurring ArchivesSpace/archival-scie
 | JSONModel                   | The class/library defining the JSON data format ArchivesSpace's components use to exchange records.                                    | JSONModel            |
 | Job                         | A background/batch task (e.g., an import or bulk update) tracked and reported on within the staff interface.                           | ジョブ                |
 | Plugin                      | A self-contained package that customizes or extends ArchivesSpace behavior without modifying its core codebase.                        | プラグイン            |
-| Locale                      | A language/region configuration (e.g., `en`, `fr`) used by the Rails I18n system that drives the application's own UI translations.    |                      |
+| Locale                      | A language/region configuration (e.g., `en`, `fr`) used by the Rails I18n system that drives the application's own UI translations.    | ロケール             |
+| Tooltip                     | A small explanatory text displayed when a user hovers over or focuses on an interface element.                                            | ツールチップ          |
+| Placeholder                 | Text shown temporarily inside an input field or text area when it is empty.                                                              | プレースホルダー        |
 | Migration                   | The process and tooling for importing data into ArchivesSpace from a prior system (e.g., Archivists' Toolkit, Archon).                 | 移行                 |
 | Schema version              | The database schema version number associated with a given ArchivesSpace release, used to track upgrades.                              | スキーマバージョン       |
 | Background job              | A long-running ArchivesSpace process executed asynchronously and tracked within the staff interface.                                     | バックグラウンドジョブ   |
@@ -167,6 +169,11 @@ A shared, living reference for translating recurring ArchivesSpace/archival-scie
 | Schema                      | A structure that defines the parameters accepted by a job or other application component.                                                | スキーマ              |
 | Thread                      | An execution thread used to run background jobs concurrently.                                                                           | スレッド              |
 | Concurrency                 | The capability for multiple background jobs or operations to run at the same time.                                                        | 並行実行              |
+| Container inventory         | A navigation view or tab showing the containers associated with a resource or collection.                                                  | コンテナ目録           |
+| External ID                 | An identifier from an external system associated with an ArchivesSpace record.                                                            | 外部 ID              |
+| Digital Object File Version | A file-version subrecord describing a digital object's file or other representation.                                                       | デジタルオブジェクトファイルバージョン |
+| Report                      | A configurable output generated from ArchivesSpace data, including custom report classes and the reporting framework.                       | レポート              |
+| Subreport                   | A report component that is run within a parent report or subreport to provide additional data or detail.                                   | サブレポート           |
 
 ## Spanish (es)
 
